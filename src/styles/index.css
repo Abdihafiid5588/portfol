@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* CSS Variables (Design Tokens) */
+:root {
+  --bg-deep: #071028;
+  --surface-deep: #0b1a2b;
+  --neon: #00f5ff;
+  --accent: #ff6b6b;
+  --muted: #94a3b8;
+  --glass: rgba(255,255,255,0.06);
+}
+
+html { text-rendering: optimizeLegibility; }
+body {
+  background: linear-gradient(135deg,#001122 0%, #071028 40%, #0b1a2b 100%);
+  color: var(--muted);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles */
+:where(button, a, input, textarea, select, [role="button"]) {
+  @apply outline-none;
+}
+:where(button, a, input, textarea, select, [role="button"]):focus-visible {
+  @apply ring-2 ring-neon ring-offset-2 ring-offset-bgDeep rounded-md;
+}
+
+/* Glass card */
+.glass {
+  background: var(--glass);
+  @apply backdrop-blur-md border border-white/10 shadow-neon;
+}
+@supports not ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
+  .glass { background: rgba(255,255,255,0.08); }
+}
+
+/* Noise overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="300" height="300" filter="url(%23n)" opacity="0.35"/></svg>');
+}
+
+/* Glint button helper */
+.glint { position: relative; overflow: hidden; }
+.glint::after {
+  content: '';
+  position: absolute; inset: 0 auto 0 -50%; width: 40%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+  transform: skewX(-20deg) translateX(-120%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glint:hover::after { transform: skewX(-20deg) translateX(280%); }
+
+/* Typography helpers */
+.heading-gradient {
+  background: linear-gradient(90deg, var(--neon), #a0f9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reduce motion helper (debug) */
+html[data-rm="true"] * {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+/***** Tailwind Layers *****/
+@layer base {
+  html { @apply font-body; }
+  h1, h2, h3, h4 { @apply font-heading text-white; }
+  p { @apply text-muted; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-5 py-3 rounded-lg bg-neon/10 text-neon border border-neon/30 hover:bg-neon/15 active:scale-[.99] transition-colors;
+  }
+  .chip {
+    @apply px-3 py-1 rounded-full border border-white/10 bg-white/5 text-sm text-muted hover:text-white hover:border-neon/50 hover:bg-neon/5 transition-colors;
+  }
+}

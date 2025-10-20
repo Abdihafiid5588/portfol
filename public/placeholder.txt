@@ -1,0 +1,1 @@
+Static assets live here. Replace placeholder fonts and images with your own optimized files.
